@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DEV2K6 - Engenharia de Software com IA Avancada | ARCKHÉ AI</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>DEV2K6 - Engenharia de Software com IA Avancada | ARCKHÉ AI</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -16,301 +39,7 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    /* Light mode overrides */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    /* Light mode - ALL trail accent colors */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
-
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37, 99, 235, 0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
-
-    html:not(.dark) .text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124, 58, 237, 0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
-
-    /* Light mode - remove gradients + special colors */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-
-    /* Light mode - nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- Nav -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <div class="flex items-center gap-3 flex-shrink-0">
-          <a href="index.html" class="text-yellow-400 font-bold text-lg hover:text-yellow-300 transition-colors">
-            <span class="text-xl">&#x1F4BB;</span> DEV2K6
-          </a>
-          <span class="text-neutral-500 hidden sm:inline">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline transition-colors">ARCKHÉ AI</a>
-        </div>
-
-        <div class="flex items-center gap-1">
-          <div class="hidden md:flex items-center gap-1">
-            <a href="curso/trilha1/index.html" class="text-emerald-400 hover:bg-emerald-500/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors">T1 Fundamentos</a>
-            <a href="curso/trilha2/index.html" class="text-blue-400 hover:bg-blue-500/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors">T2 Agentic</a>
-            <a href="curso/trilha3/index.html" class="text-purple-400 hover:bg-purple-500/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors">T3 Escala</a>
-          </div>
-
-          <div class="flex md:hidden items-center gap-1">
-            <a href="curso/trilha1/index.html" class="text-emerald-400 hover:bg-emerald-500/10 px-2 py-1 rounded text-xs font-medium transition-colors">T1</a>
-            <a href="curso/trilha2/index.html" class="text-blue-400 hover:bg-blue-500/10 px-2 py-1 rounded text-xs font-medium transition-colors">T2</a>
-            <a href="curso/trilha3/index.html" class="text-purple-400 hover:bg-purple-500/10 px-2 py-1 rounded text-xs font-medium transition-colors">T3</a>
-          </div>
-
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" title="Alternar tema">
-            <svg id="icon-sun" class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-            </svg>
-            <svg id="icon-moon" class="w-5 h-5 text-blue-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="pt-24 pb-16 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 via-transparent to-purple-500/5"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="mb-8">
-        <span class="text-6xl sm:text-7xl">&#x1F4BB;</span>
-      </div>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-neutral-100 mb-6">
-        <span class="text-yellow-400">DEV2K6</span>
-      </h1>
-      <p class="text-xl sm:text-2xl text-neutral-300 max-w-3xl mx-auto mb-4 leading-relaxed font-semibold">
-        Engenharia de Software com IA Avancada
-      </p>
-      <p class="text-lg text-neutral-400 max-w-3xl mx-auto mb-10 leading-relaxed">
-        Formacao completa para devs que querem dominar IA como ferramenta de engenharia, nao como muleta
-      </p>
-
-      <!-- Stats -->
-      <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mb-12">
-        <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3">
-          <span class="text-2xl font-bold text-primary">3</span>
-          <span class="text-neutral-400 text-sm ml-2">Trilhas</span>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3">
-          <span class="text-2xl font-bold text-primary">15</span>
-          <span class="text-neutral-400 text-sm ml-2">Modulos</span>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3">
-          <span class="text-2xl font-bold text-primary">~90</span>
-          <span class="text-neutral-400 text-sm ml-2">Topicos</span>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3">
-          <span class="text-2xl font-bold text-primary">Avancado</span>
-          <span class="text-neutral-400 text-sm ml-2">Nivel</span>
-        </div>
-      </div>
-
-      <p class="text-neutral-400 max-w-2xl mx-auto text-base leading-relaxed">
-        De <span class="text-emerald-400 font-semibold">fundamentos e contexto</span> a
-        <span class="text-blue-400 font-semibold">desenvolvimento agentic</span> e
-        <span class="text-purple-400 font-semibold">adocao em escala</span>:
-        domine o uso profissional de IA em engenharia de software
-      </p>
-    </div>
-  </section>
-
-  <!-- Trail Cards -->
-  <section class="py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-bold text-neutral-100 text-center mb-12">Trilhas do Curso</h2>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- T1 Fundamentos e Engenharia de Contexto -->
-        <a href="curso/trilha1/index.html" class="group block bg-dark-800 border border-dark-700 rounded-2xl p-6 hover:border-emerald-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/5">
-          <div class="flex items-start justify-start gap-3 mb-4">
-            <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full">T1</span>
-            <h3 class="text-lg font-bold text-neutral-100 group-hover:text-emerald-400 transition-colors">
-              &#x1F9E0; Fundamentos e Contexto
-            </h3>
-          </div>
-          <p class="text-neutral-400 text-sm leading-relaxed mb-4">
-            De "usar IA pra codar" ate dominar a disciplina que separa amadores de engenheiros. LLMs, prompting, context engineering, ferramentas e vibe coding com rigor.
-          </p>
-          <div class="flex items-center justify-start gap-4 text-xs text-neutral-500">
-            <span class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded">5 modulos</span>
-            <span>~30 topicos</span>
-          </div>
-        </a>
-
-        <!-- T2 Desenvolvimento Agentic e Arquitetura com IA -->
-        <a href="curso/trilha2/index.html" class="group block bg-dark-800 border border-dark-700 rounded-2xl p-6 hover:border-blue-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/5">
-          <div class="flex items-start justify-start gap-3 mb-4">
-            <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-3 py-1 rounded-full">T2</span>
-            <h3 class="text-lg font-bold text-neutral-100 group-hover:text-blue-400 transition-colors">
-              &#x1F916; Agentic e Arquitetura
-            </h3>
-          </div>
-          <p class="text-neutral-400 text-sm leading-relaxed mb-4">
-            Agentes, MCP, RAG e Spec-Driven Development. O kit completo pra construir software com IA de forma estruturada e profissional.
-          </p>
-          <div class="flex items-center justify-start gap-4 text-xs text-neutral-500">
-            <span class="bg-blue-500/10 text-blue-400 px-2 py-1 rounded">5 modulos</span>
-            <span>~30 topicos</span>
-          </div>
-        </a>
-
-        <!-- T3 Qualidade, Seguranca e Adocao em Escala -->
-        <a href="curso/trilha3/index.html" class="group block bg-dark-800 border border-dark-700 rounded-2xl p-6 hover:border-purple-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/5">
-          <div class="flex items-start justify-start gap-3 mb-4">
-            <span class="bg-purple-500/20 text-purple-400 text-xs font-bold px-3 py-1 rounded-full">T3</span>
-            <h3 class="text-lg font-bold text-neutral-100 group-hover:text-purple-400 transition-colors">
-              &#x1F3E2; Qualidade e Escala
-            </h3>
-          </div>
-          <p class="text-neutral-400 text-sm leading-relaxed mb-4">
-            De codigo individual pra padrao de time. Qualidade, governanca, seguranca, metricas e projeto integrador aplicando tudo.
-          </p>
-          <div class="flex items-center justify-start gap-4 text-xs text-neutral-500">
-            <span class="bg-purple-500/10 text-purple-400 px-2 py-1 rounded">5 modulos</span>
-            <span>~30 topicos</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Who is this for -->
-  <section class="py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-bold text-neutral-100 text-center mb-12">Para Quem e Este Curso</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-dark-800 border border-dark-700 rounded-xl p-6 text-center">
-          <span class="text-3xl mb-3 block">&#x1F468;&#x200D;&#x1F4BB;</span>
-          <h3 class="font-bold text-lg mb-2 text-emerald-400">Dev que quer usar IA direito</h3>
-          <p class="text-neutral-400 text-sm">Dominar fundamentos, prompting e context engineering para parar de depender de tentativa e erro.</p>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl p-6 text-center">
-          <span class="text-3xl mb-3 block">&#x1F3D7;&#xFE0F;</span>
-          <h3 class="font-bold text-lg mb-2 text-blue-400">Dev que quer arquitetar com IA</h3>
-          <p class="text-neutral-400 text-sm">Construir com MCP, agentes, RAG e Spec-Driven Development de forma estruturada e profissional.</p>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl p-6 text-center">
-          <span class="text-3xl mb-3 block">&#x1F4CA;</span>
-          <h3 class="font-bold text-lg mb-2 text-purple-400">Tech Lead / Eng Manager</h3>
-          <p class="text-neutral-400 text-sm">Criar padrao de time, medir impacto, garantir qualidade e seguranca na adocao de IA em escala.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Numbers -->
-  <section class="py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-bold text-neutral-100 text-center mb-12">IA em Engenharia de Software - Marco 2026</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center">
-          <span class="text-2xl font-bold text-primary block">92%</span>
-          <span class="text-neutral-400 text-xs">dos devs usam IA</span>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center">
-          <span class="text-2xl font-bold text-primary block">41%</span>
-          <span class="text-neutral-400 text-xs">do codigo e gerado por IA</span>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center">
-          <span class="text-2xl font-bold text-primary block">1.864+</span>
-          <span class="text-neutral-400 text-xs">servidores MCP</span>
-        </div>
-        <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center">
-          <span class="text-2xl font-bold text-primary block">+60%</span>
-          <span class="text-neutral-400 text-xs">mais PRs mergeados</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-dark-700 py-8 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>DEV2K6 - Engenharia de Software com IA Avancada - 2026</p>
-      <p class="mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .group:hover .group-hover\:text-emerald-400{color:#059669}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .group:hover .group-hover\:text-blue-400{color:#2563eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(124,58,237,.08)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .group:hover .group-hover\:text-purple-400{color:#7c3aed}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex items-center justify-between h-16"> <div class="flex items-center gap-3 flex-shrink-0"> <a href="index.html" class="text-yellow-400 font-bold text-lg hover:text-yellow-300 transition-colors"> <span class="text-xl">&#x1F4BB;</span> DEV2K6 </a> <span class="text-neutral-500 hidden sm:inline">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline transition-colors">Arckhé</a> </div> <div class="flex items-center gap-1"> <div class="hidden md:flex items-center gap-1"> <a href="curso/trilha1/index.html" class="text-emerald-400 hover:bg-emerald-500/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors">T1 Fundamentos</a> <a href="curso/trilha2/index.html" class="text-blue-400 hover:bg-blue-500/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors">T2 Agentic</a> <a href="curso/trilha3/index.html" class="text-purple-400 hover:bg-purple-500/10 px-3 py-2 rounded-lg text-sm font-medium transition-colors">T3 Escala</a> </div> <div class="flex md:hidden items-center gap-1"> <a href="curso/trilha1/index.html" class="text-emerald-400 hover:bg-emerald-500/10 px-2 py-1 rounded text-xs font-medium transition-colors">T1</a> <a href="curso/trilha2/index.html" class="text-blue-400 hover:bg-blue-500/10 px-2 py-1 rounded text-xs font-medium transition-colors">T2</a> <a href="curso/trilha3/index.html" class="text-purple-400 hover:bg-purple-500/10 px-2 py-1 rounded text-xs font-medium transition-colors">T3</a> </div> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" title="Alternar tema"> <svg id="icon-sun" class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/> </svg> <svg id="icon-moon" class="w-5 h-5 text-blue-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/> </svg> </button> </div> </div> </div> </nav> <section class="pt-24 pb-16 relative overflow-hidden"> <div class="absolute inset-0 bg-gradient-to-br from-dark-900 via-dark-800 to-dark-900"></div> <div class="absolute inset-0 bg-gradient-to-r from-emerald-500/5 via-transparent to-purple-500/5"></div> <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"> <div class="mb-8"> <span class="text-6xl sm:text-7xl">&#x1F4BB;</span> </div> <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-neutral-100 mb-6"> <span class="text-yellow-400">DEV2K6</span> </h1> <p class="text-xl sm:text-2xl text-neutral-300 max-w-3xl mx-auto mb-4 leading-relaxed font-semibold"> Engenharia de Software com IA Avancada </p> <p class="text-lg text-neutral-400 max-w-3xl mx-auto mb-10 leading-relaxed"> Formacao completa para devs que querem dominar IA como ferramenta de engenharia, nao como muleta </p> <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mb-12"> <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3"> <span class="text-2xl font-bold text-primary">3</span> <span class="text-neutral-400 text-sm ml-2">Trilhas</span> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3"> <span class="text-2xl font-bold text-primary">15</span> <span class="text-neutral-400 text-sm ml-2">Modulos</span> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3"> <span class="text-2xl font-bold text-primary">~90</span> <span class="text-neutral-400 text-sm ml-2">Topicos</span> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl px-5 py-3"> <span class="text-2xl font-bold text-primary">Avancado</span> <span class="text-neutral-400 text-sm ml-2">Nivel</span> </div> </div> <p class="text-neutral-400 max-w-2xl mx-auto text-base leading-relaxed"> De <span class="text-emerald-400 font-semibold">fundamentos e contexto</span> a <span class="text-blue-400 font-semibold">desenvolvimento agentic</span> e <span class="text-purple-400 font-semibold">adocao em escala</span>: domine o uso profissional de IA em engenharia de software </p> </div> </section> <section class="py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <h2 class="text-2xl sm:text-3xl font-bold text-neutral-100 text-center mb-12">Trilhas do Curso</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"> <a href="curso/trilha1/index.html" class="group block bg-dark-800 border border-dark-700 rounded-2xl p-6 hover:border-emerald-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/5"> <div class="flex items-start justify-start gap-3 mb-4"> <span class="bg-emerald-500/20 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full">T1</span> <h3 class="text-lg font-bold text-neutral-100 group-hover:text-emerald-400 transition-colors"> &#x1F9E0; Fundamentos e Contexto </h3> </div> <p class="text-neutral-400 text-sm leading-relaxed mb-4"> De "usar IA pra codar" ate dominar a disciplina que separa amadores de engenheiros. LLMs, prompting, context engineering, ferramentas e vibe coding com rigor. </p> <div class="flex items-center justify-start gap-4 text-xs text-neutral-500"> <span class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded">5 modulos</span> <span>~30 topicos</span> </div> </a> <a href="curso/trilha2/index.html" class="group block bg-dark-800 border border-dark-700 rounded-2xl p-6 hover:border-blue-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/5"> <div class="flex items-start justify-start gap-3 mb-4"> <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-3 py-1 rounded-full">T2</span> <h3 class="text-lg font-bold text-neutral-100 group-hover:text-blue-400 transition-colors"> &#x1F916; Agentic e Arquitetura </h3> </div> <p class="text-neutral-400 text-sm leading-relaxed mb-4"> Agentes, MCP, RAG e Spec-Driven Development. O kit completo pra construir software com IA de forma estruturada e profissional. </p> <div class="flex items-center justify-start gap-4 text-xs text-neutral-500"> <span class="bg-blue-500/10 text-blue-400 px-2 py-1 rounded">5 modulos</span> <span>~30 topicos</span> </div> </a> <a href="curso/trilha3/index.html" class="group block bg-dark-800 border border-dark-700 rounded-2xl p-6 hover:border-purple-500/30 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/5"> <div class="flex items-start justify-start gap-3 mb-4"> <span class="bg-purple-500/20 text-purple-400 text-xs font-bold px-3 py-1 rounded-full">T3</span> <h3 class="text-lg font-bold text-neutral-100 group-hover:text-purple-400 transition-colors"> &#x1F3E2; Qualidade e Escala </h3> </div> <p class="text-neutral-400 text-sm leading-relaxed mb-4"> De codigo individual pra padrao de time. Qualidade, governanca, seguranca, metricas e projeto integrador aplicando tudo. </p> <div class="flex items-center justify-start gap-4 text-xs text-neutral-500"> <span class="bg-purple-500/10 text-purple-400 px-2 py-1 rounded">5 modulos</span> <span>~30 topicos</span> </div> </a> </div> </div> </section> <section class="py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <h2 class="text-2xl sm:text-3xl font-bold text-neutral-100 text-center mb-12">Para Quem e Este Curso</h2> <div class="grid grid-cols-1 md:grid-cols-3 gap-6"> <div class="bg-dark-800 border border-dark-700 rounded-xl p-6 text-center"> <span class="text-3xl mb-3 block">&#x1F468;&#x200D;&#x1F4BB;</span> <h3 class="font-bold text-lg mb-2 text-emerald-400">Dev que quer usar IA direito</h3> <p class="text-neutral-400 text-sm">Dominar fundamentos, prompting e context engineering para parar de depender de tentativa e erro.</p> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl p-6 text-center"> <span class="text-3xl mb-3 block">&#x1F3D7;&#xFE0F;</span> <h3 class="font-bold text-lg mb-2 text-blue-400">Dev que quer arquitetar com IA</h3> <p class="text-neutral-400 text-sm">Construir com MCP, agentes, RAG e Spec-Driven Development de forma estruturada e profissional.</p> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl p-6 text-center"> <span class="text-3xl mb-3 block">&#x1F4CA;</span> <h3 class="font-bold text-lg mb-2 text-purple-400">Tech Lead / Eng Manager</h3> <p class="text-neutral-400 text-sm">Criar padrao de time, medir impacto, garantir qualidade e seguranca na adocao de IA em escala.</p> </div> </div> </div> </section> <section class="py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <h2 class="text-2xl sm:text-3xl font-bold text-neutral-100 text-center mb-12">IA em Engenharia de Software - Marco 2026</h2> <div class="grid grid-cols-2 md:grid-cols-4 gap-4"> <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center"> <span class="text-2xl font-bold text-primary block">92%</span> <span class="text-neutral-400 text-xs">dos devs usam IA</span> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center"> <span class="text-2xl font-bold text-primary block">41%</span> <span class="text-neutral-400 text-xs">do codigo e gerado por IA</span> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center"> <span class="text-2xl font-bold text-primary block">1.864+</span> <span class="text-neutral-400 text-xs">servidores MCP</span> </div> <div class="bg-dark-800 border border-dark-700 rounded-xl p-5 text-center"> <span class="text-2xl font-bold text-primary block">+60%</span> <span class="text-neutral-400 text-xs">mais PRs mergeados</span> </div> </div> </div> </section> <footer class="border-t border-dark-700 py-8 mt-8"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>DEV2K6 - Engenharia de Software com IA Avancada - 2026</p> <p class="mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const iconSun = document.getElementById('icon-sun');
     const iconMoon = document.getElementById('icon-moon');
     const html = document.documentElement;
@@ -326,8 +55,45 @@
       iconSun.classList.toggle('hidden');
       iconMoon.classList.toggle('hidden');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
