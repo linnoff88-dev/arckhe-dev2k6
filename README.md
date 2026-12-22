@@ -1,22 +1,24 @@
-[![arckhe-dev2k6 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dev2k6/)
-
 # arckhe-dev2k6 — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-dev2k6](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-dev2k6/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-dev2k6/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-dev2k6/](https://linnoff88-dev.github.io/arckhe-dev2k6/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `curso/` | Conteúdo publicado |
+- `curso`
+- `ementa_curso_ia_avancado.md`
+- `ementa_reestruturada.md`
+- `index.html`
 
-## Navegação
+## Na mesma família (N13)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-dev2k6/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-dev2k6)
+Outros projetos do núcleo **N13** — Educação ARCKHÉ (cursos temáticos avulsos):
+
+- [curso-monetizacao](https://linnoff88-dev.github.io/arckhe-curso-monetizacao/guia/)
+- [do-prompt-ao-papel](https://linnoff88-dev.github.io/arckhe-do-prompt-ao-papel/guia/)
+- [curso-cinema-ia](https://linnoff88-dev.github.io/arckhe-curso-cinema-ia/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-dev2k6](https://github.com/linnoff88-dev/arckhe-dev2k6)
+ARCKHÉ AI · [arckhe-dev2k6](https://github.com/linnoff88-dev/arckhe-dev2k6)
